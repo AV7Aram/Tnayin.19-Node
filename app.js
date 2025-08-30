@@ -8,8 +8,15 @@ var session = require('express-session');
 var indexRouter = require('./routes/index');
 var { authRouter } = require('./routes/auth');
 var { usersRouter } = require('./routes/users');
+const UserService = require('./services/UserService');
+const AuthService = require('./services/AuthService');
 
 var app = express();
+
+app.locals.services = {
+  users: new UserService(),
+  auth : new AuthService()
+}
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));

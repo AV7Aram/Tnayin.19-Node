@@ -1,6 +1,4 @@
 const { registerSchema, loginSchema } = require('../schema/userValidation');
-const AuthService = require('../services/AuthService');
-const authService = new AuthService();
 
 class AuthController {
     getRegister(req, res) {
@@ -16,7 +14,7 @@ class AuthController {
         if (error) return res.status(400).render('register', { error: error.message });
 
         try {
-            await authService.register(req.users, value);
+            await req.app.locals.services.auth.register(req.users, value);
             res.render('register', { error: null });
         } catch (err) {
             res.status(400).render('register', { error: err.message });
@@ -28,7 +26,7 @@ class AuthController {
         if (error) return res.status(400).render('login', { error: error.message });
 
         try {
-            const user = await authService.login(req.users, value);
+            const user = await req.app.locals.services.auth.login(req.users, value);
             req.session.loginMessage = `Login successful! Welcome, ${user.name}.`;
             res.redirect('/');
         } catch (err) {
